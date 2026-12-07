@@ -1,0 +1,56 @@
+{
+  "before": {
+    "decision": "Rework (batch)",
+    "reasons": [
+      "error rate > 10% in layer(s) ['A_state_frames_label_consistency', 'A_landmark_points_group_and_visibility_reason', 'B_event_intervals_type_duration_boundary']"
+    ],
+    "rates": {
+      "A_state_frames_label_consistency": {
+        "n": 1440,
+        "confirmed_errors": 149,
+        "rate": 0.10347222222222222
+      },
+      "A_landmark_points_group_and_visibility_reason": {
+        "n": 600,
+        "confirmed_errors": 94,
+        "rate": 0.15666666666666668
+      },
+      "B_event_intervals_type_duration_boundary": {
+        "n": 8,
+        "confirmed_errors": 6,
+        "rate": 0.75
+      }
+    }
+  },
+  "after": {
+    "decision": "Release",
+    "reasons": [
+      "every layer <= 5%, no unresolved critical/systemic issue, review complete"
+    ],
+    "rates": {
+      "A_state_frames_label_consistency": {
+        "n": 1440,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "A_landmark_points_group_and_visibility_reason": {
+        "n": 600,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "B_event_intervals_type_duration_boundary": {
+        "n": 4,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      }
+    },
+    "caveat": "Decision on the checked sample only; not a product/Euro NCAP claim."
+  },
+  "scope": "Counts are audited rule violations per layer (denominators never summed): unique state frames with inconsistent labels or missing review reason (1440), landmark points with bad grouping or missing outside reason (600), and event intervals per export (8 before, 4 after; pending c1 468-479 is valid). All 54 QC form items were verified against source videos, 12 anchor images, manifests, and exports.",
+  "adjudication": {
+    "overlap_clip": "g01-c1 vs c1-r2",
+    "states_diff_47_frames": "All 47 differing frames (18-33, 193-195, 278-293, 468-479) are closed-eye frames with head=front and no phone; adjudicated to keep after (gaze=road, phone_event=false) matching demo reference convention.",
+    "landmarks_diff_43_points": "Visual overlay on f00024/143/292 shows both sets align with facial contours (NME 1.64%); >5px offsets are mostly horizontal spacing along brows/lips; adjudicated to keep after.",
+    "events": "Exact agreement (F1=1.00, start_err=0, end_err=0 on both confirmed events; 468-479 pending in both)."
+  }
+}
